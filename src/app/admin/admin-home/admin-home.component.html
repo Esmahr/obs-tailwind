@@ -1,0 +1,90 @@
+<div class="space-y-8">
+    <div class="flex justify-between items-center">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800">Sistem Genel Bakış</h1>
+            <p class="text-gray-600">Sistem istatistikleri ve son aktiviteler.</p>
+        </div>
+        <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center">
+            <span class="material-icons-outlined mr-2">refresh</span> Yenile
+        </button>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        @for (stat of stats; track stat.title) {
+        <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100 flex items-center space-x-4">
+            <div [class]="'p-3 rounded-lg bg-' + stat.color + '-100 text-' + stat.color + '-600'">
+                <span class="material-icons-outlined">{{stat.icon}}</span>
+            </div>
+            <div>
+                <p class="text-sm text-gray-500">{{stat.title}}</p>
+                <h3 class="text-2xl font-bold text-gray-800">{{stat.value}}</h3>
+            </div>
+        </div>
+        }
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Recent Activity -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+            <h2 class="text-lg font-bold text-gray-800 mb-6">Son Aktiviteler</h2>
+            <div class="space-y-6">
+                @for (activity of recentActivities; track activity.user) {
+                <div class="flex items-start space-x-4">
+                    <div [ngClass]="{
+                            'bg-green-100 text-green-600': activity.type === 'success',
+                            'bg-blue-100 text-blue-600': activity.type === 'info',
+                            'bg-yellow-100 text-yellow-600': activity.type === 'warning',
+                            'bg-red-100 text-red-600': activity.type === 'error'
+                        }" class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                        <span class="material-icons-outlined text-sm">
+                            {{ activity.type === 'success' ? 'check_circle' :
+                            activity.type === 'info' ? 'info' :
+                            activity.type === 'warning' ? 'warning' : 'error' }}
+                        </span>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-medium text-gray-800">{{activity.action}}</p>
+                        <p class="text-xs text-gray-500">{{activity.user}} • {{activity.time}}</p>
+                    </div>
+                </div>
+                }
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+            <h2 class="text-lg font-bold text-gray-800 mb-6">Hızlı İşlemler</h2>
+            <div class="grid grid-cols-2 gap-4">
+                <button
+                    class="p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors text-left group border border-gray-100">
+                    <span
+                        class="material-icons-outlined text-blue-600 mb-2 group-hover:scale-110 transition-transform block">person_add</span>
+                    <span class="font-medium text-gray-700 block">Yeni Kullanıcı</span>
+                    <span class="text-xs text-gray-500">Sisteme yeni kullanıcı ekle</span>
+                </button>
+                <button
+                    class="p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors text-left group border border-gray-100">
+                    <span
+                        class="material-icons-outlined text-green-600 mb-2 group-hover:scale-110 transition-transform block">class</span>
+                    <span class="font-medium text-gray-700 block">Ders Aç</span>
+                    <span class="text-xs text-gray-500">Yeni dönem dersi oluştur</span>
+                </button>
+                <button
+                    class="p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors text-left group border border-gray-100">
+                    <span
+                        class="material-icons-outlined text-purple-600 mb-2 group-hover:scale-110 transition-transform block">campaign</span>
+                    <span class="font-medium text-gray-700 block">Duyuru Yap</span>
+                    <span class="text-xs text-gray-500">Genel duyuru yayınla</span>
+                </button>
+                <button
+                    class="p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors text-left group border border-gray-100">
+                    <span
+                        class="material-icons-outlined text-orange-600 mb-2 group-hover:scale-110 transition-transform block">settings</span>
+                    <span class="font-medium text-gray-700 block">Ayarlar</span>
+                    <span class="text-xs text-gray-500">Sistem ayarlarını düzenle</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

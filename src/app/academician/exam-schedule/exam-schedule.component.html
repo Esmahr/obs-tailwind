@@ -1,0 +1,138 @@
+<div class="space-y-6 relative">
+    <div class="flex justify-between items-center">
+        <h2 class="text-2xl font-bold text-gray-800">Sınav Takvimi</h2>
+        <div class="flex space-x-2">
+            <button (click)="downloadPDF()"
+                class="px-4 py-2 bg-white border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 flex items-center">
+                <span class="material-icons-outlined mr-2">print</span> Yazdır
+            </button>
+            <button (click)="openModal()"
+                class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center">
+                <span class="material-icons-outlined mr-2">add</span> Sınav Ekle
+            </button>
+        </div>
+    </div>
+
+    <div id="exam-schedule-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        @for (exam of exams; track exam.courseCode) {
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow">
+            <div class="flex justify-between items-start mb-4">
+                <div>
+                    <span
+                        class="text-xs font-bold text-blue-600 bg-blue-100 px-2 py-1 rounded uppercase">{{exam.type}}</span>
+                    <h3 class="text-lg font-bold text-gray-800 mt-2">{{exam.courseCode}}</h3>
+                    <p class="text-gray-600 text-sm">{{exam.courseName}}</p>
+                </div>
+                <div class="text-center bg-gray-50 p-2 rounded-lg border border-gray-200 min-w-[80px]">
+                    <div class="text-xl font-bold text-gray-800">{{exam.time}}</div>
+                    <div class="text-xs text-gray-500">{{exam.date}}</div>
+                </div>
+            </div>
+
+            <div class="space-y-3 pt-4 border-t border-gray-100">
+                <div class="flex items-start">
+                    <span class="material-icons-outlined text-gray-400 text-sm mr-2 mt-0.5">location_on</span>
+                    <div>
+                        <span class="text-xs text-gray-500 block">Sınav Yeri</span>
+                        <span class="text-sm font-medium text-gray-800">{{exam.location}}</span>
+                    </div>
+                </div>
+                <div class="flex items-start">
+                    <span class="material-icons-outlined text-gray-400 text-sm mr-2 mt-0.5">person</span>
+                    <div>
+                        <span class="text-xs text-gray-500 block">Gözetmenler</span>
+                        <span class="text-sm font-medium text-gray-800">{{exam.invigilators}}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+
+    <!-- Modal Overlay -->
+    <div *ngIf="isModalOpen" class="fixed inset-0 bg-black bg-opacity-50 z-40 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-lg w-full max-w-md overflow-hidden">
+            <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+                <h3 class="text-xl font-bold text-gray-800">Sınav Ekle</h3>
+                <button (click)="closeModal()" class="text-gray-500 hover:text-gray-700">
+                    <span class="material-icons-outlined">close</span>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Ders Kodu</label>
+                    <input [(ngModel)]="newExam.courseCode" type="text"
+                        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="Örn: BLM101">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Ders Adı</label>
+                    <input [(ngModel)]="newExam.courseName" type="text"
+                        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="Örn: Bilgisayar Müh. Giriş">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Tarih</label>
+                        <input [(ngModel)]="newExam.date" type="text"
+                            class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            placeholder="GG.AA.YYYY">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Saat</label>
+                        <input [(ngModel)]="newExam.time" type="text"
+                            class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            placeholder="SS:DD">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Sınav Yeri</label>
+                    <input [(ngModel)]="newExam.location" type="text"
+                        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="Örn: D-102">
+                </div>
+                <div class="relative">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Gözetmenler</label>
+
+                    <!-- Custom Dropdown Trigger -->
+                    <div (click)="toggleInvigilatorDropdown()"
+                        class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white cursor-pointer flex justify-between items-center hover:border-blue-500">
+                        <span class="text-gray-500">Gözetmen Seçiniz...</span>
+                        <span class="material-icons-outlined text-gray-400">arrow_drop_down</span>
+                    </div>
+
+                    <!-- Dropdown Menu -->
+                    <div *ngIf="isInvigilatorDropdownOpen"
+                        class="absolute z-10 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg max-h-48 overflow-y-auto">
+                        @for (invigilator of availableInvigilators; track invigilator) {
+                        <div (click)="selectInvigilator(invigilator)"
+                            class="px-4 py-2 hover:bg-blue-50 cursor-pointer text-gray-700 text-sm">
+                            {{invigilator}}
+                        </div>
+                        }
+                    </div>
+
+                    <!-- Selected Invigilators Chips -->
+                    <div class="mt-3 flex flex-wrap gap-2">
+                        @for (selected of newExam.selectedInvigilators; track selected) {
+                        <span
+                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                            {{selected}}
+                            <button (click)="removeInvigilator(selected)"
+                                class="ml-1.5 text-blue-600 hover:text-blue-800 focus:outline-none">
+                                <span class="material-icons-outlined text-sm">close</span>
+                            </button>
+                        </span>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="p-6 border-t border-gray-200 flex justify-end space-x-3">
+                <button (click)="closeModal()"
+                    class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">İptal</button>
+                <button (click)="saveExam()"
+                    class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Kaydet</button>
+            </div>
+        </div>
+    </div>
+</div>

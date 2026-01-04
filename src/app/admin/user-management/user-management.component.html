@@ -1,0 +1,76 @@
+<div class="space-y-6">
+    <div class="flex justify-between items-center">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800">Kullanıcı Yönetimi</h1>
+            <p class="text-gray-600">Sistemdeki tüm kullanıcıları yönetin.</p>
+        </div>
+        <div class="flex space-x-3">
+            <div class="relative">
+                <input type="text" [(ngModel)]="searchTerm" placeholder="Kullanıcı ara..."
+                    class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                <span class="material-icons-outlined absolute left-3 top-2.5 text-gray-400">search</span>
+            </div>
+            <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center">
+                <span class="material-icons-outlined mr-2">add</span> Yeni Kullanıcı
+            </button>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                    <tr>
+                        <th class="px-6 py-4 font-semibold text-gray-700">Kullanıcı Bilgileri</th>
+                        <th class="px-6 py-4 font-semibold text-gray-700">İletişim</th>
+                        <th class="px-6 py-4 font-semibold text-gray-700">Rol</th>
+                        <th class="px-6 py-4 font-semibold text-gray-700 text-center">Durum</th>
+                        <th class="px-6 py-4 font-semibold text-gray-700 text-right">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    @for (user of filteredUsers; track user.id) {
+                    <tr class="hover:bg-gray-50 transition-colors">
+                        <td class="px-6 py-4">
+                            <div class="flex items-center">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 font-bold mr-3">
+                                    {{ user.name.charAt(0) }}
+                                </div>
+                                <div>
+                                    <div class="font-medium text-gray-900">{{ user.name }}</div>
+                                    <div class="text-xs text-gray-500">{{ user.username }}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 text-gray-600">{{ user.email }}</td>
+                        <td class="px-6 py-4">
+                            <select [value]="user.role" (change)="updateRole(user, $event)"
+                                class="bg-white border border-gray-300 text-gray-700 text-xs rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2">
+                                <option value="student">Öğrenci</option>
+                                <option value="academician">Akademisyen</option>
+                                <option value="admin">Yönetici</option>
+                            </select>
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            <span *ngIf="user.isFirstLogin"
+                                class="px-2 py-1 text-xs font-bold rounded-full bg-yellow-100 text-yellow-700">
+                                Profil Bekliyor
+                            </span>
+                            <span *ngIf="!user.isFirstLogin"
+                                class="px-2 py-1 text-xs font-bold rounded-full bg-green-100 text-green-700">
+                                Aktif
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <button (click)="deleteUser(user.id)" class="text-red-600 hover:text-red-800 p-1">
+                                <span class="material-icons-outlined">delete</span>
+                            </button>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

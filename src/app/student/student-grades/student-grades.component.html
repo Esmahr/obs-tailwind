@@ -1,0 +1,39 @@
+<div class="space-y-6">
+    <h2 class="text-2xl font-bold text-gray-800">Not Listesi</h2>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                    <tr>
+                        <th class="px-6 py-4 font-semibold text-gray-700">Ders Kodu</th>
+                        <th class="px-6 py-4 font-semibold text-gray-700">Ders Adı</th>
+                        <th class="px-6 py-4 font-semibold text-gray-700 text-center">Vize (%40)</th>
+                        <th class="px-6 py-4 font-semibold text-gray-700 text-center">Final (%60)</th>
+                        <th class="px-6 py-4 font-semibold text-gray-700 text-center">Ortalama</th>
+                        <th class="px-6 py-4 font-semibold text-gray-700 text-center">Harf Notu</th>
+                        <th class="px-6 py-4 font-semibold text-gray-700 text-center">Durum</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    @for (grade of grades; track grade.code) {
+                    <tr class="hover:bg-gray-50 transition-colors">
+                        <td class="px-6 py-4 font-medium text-blue-600">{{grade.code}}</td>
+                        <td class="px-6 py-4 text-gray-800">{{grade.name}}</td>
+                        <td class="px-6 py-4 text-center font-medium text-gray-700">{{grade.midterm ?? '-'}}</td>
+                        <td class="px-6 py-4 text-center font-medium text-gray-700">{{grade.final ?? '-'}}</td>
+                        <td class="px-6 py-4 text-center font-bold text-gray-800">{{calculateAverage(grade.midterm,
+                            grade.final)}}</td>
+                        <td class="px-6 py-4 text-center font-bold text-gray-800">{{grade.letter ?? '-'}}</td>
+                        <td class="px-6 py-4 text-center">
+                            <span class="px-2 py-1 text-xs font-bold rounded-full bg-yellow-100 text-yellow-700">
+                                {{grade.status}}
+                            </span>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

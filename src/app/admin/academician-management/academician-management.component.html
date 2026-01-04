@@ -1,0 +1,54 @@
+<div class="space-y-6">
+    <div class="flex justify-between items-center">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800">Akademisyen İşlemleri</h1>
+            <p class="text-gray-600">Akademik personel kayıtlarını yönetin.</p>
+        </div>
+        <div class="flex space-x-3">
+            <div class="relative">
+                <input type="text" [(ngModel)]="searchTerm" placeholder="Akademisyen ara..."
+                    class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                <span class="material-icons-outlined absolute left-3 top-2.5 text-gray-400">search</span>
+            </div>
+            <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center">
+                <span class="material-icons-outlined mr-2">person_add</span> Akademisyen Ekle
+            </button>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                    <tr>
+                        <th class="px-6 py-4 font-semibold text-gray-700">Unvan</th>
+                        <th class="px-6 py-4 font-semibold text-gray-700">Ad Soyad</th>
+                        <th class="px-6 py-4 font-semibold text-gray-700">Bölüm</th>
+                        <th class="px-6 py-4 font-semibold text-gray-700">E-posta</th>
+                        <th class="px-6 py-4 font-semibold text-gray-700 text-right">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    @for (academician of filteredAcademicians; track academician.id) {
+                    <tr class="hover:bg-gray-50 transition-colors">
+                        <td class="px-6 py-4 font-medium text-blue-600">{{ academician.title }}</td>
+                        <td class="px-6 py-4 text-gray-800">{{ academician.name }}</td>
+                        <td class="px-6 py-4 text-gray-600">{{ academician.department }}</td>
+                        <td class="px-6 py-4 text-gray-600">{{ academician.email }}</td>
+                        <td class="px-6 py-4 text-right space-x-2">
+                            <button (click)="editAcademician(academician)"
+                                class="text-blue-600 hover:text-blue-800 p-1">
+                                <span class="material-icons-outlined">edit</span>
+                            </button>
+                            <button (click)="deleteAcademician(academician)"
+                                class="text-red-600 hover:text-red-800 p-1">
+                                <span class="material-icons-outlined">delete</span>
+                            </button>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

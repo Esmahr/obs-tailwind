@@ -1,0 +1,57 @@
+<div class="space-y-6">
+    <div class="flex justify-between items-center">
+        <h2 class="text-2xl font-bold text-gray-800">Haftalık Ders Programı</h2>
+        <button
+            class="px-4 py-2 bg-white border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 flex items-center text-sm">
+            <span class="material-icons-outlined mr-2 text-sm">print</span> Yazdır
+        </button>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-x-auto">
+        <table class="w-full min-w-[800px] border-collapse">
+            <thead>
+                <tr>
+                    <th class="p-4 border-b border-r border-gray-200 bg-gray-50 w-20"></th>
+                    @for (day of days; track day) {
+                    <th class="p-4 border-b border-gray-200 bg-gray-50 font-semibold text-gray-700 w-1/5">{{day}}</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @for (hour of hours; track hour) {
+                <tr>
+                    <td
+                        class="p-3 border-r border-b border-gray-200 text-center text-xs font-bold text-gray-500 bg-gray-50">
+                        {{hour}}
+                    </td>
+                    @for (day of days; track day) {
+                    @if (!shouldSkipCell(day, hour)) {
+                    <td [attr.rowspan]="isEventStart(day, hour) ? getEvent(day, hour).duration : 1"
+                        class="border-b border-gray-200 p-1 relative h-20 align-top transition-colors hover:bg-gray-50"
+                        [class.border-l]="false">
+
+                        @if (isEventStart(day, hour)) {
+                        <div class="h-full w-full rounded-lg p-3 border-l-4 shadow-sm" [ngClass]="{
+                                                'bg-blue-50 border-blue-500 text-blue-800': getEvent(day, hour).color === 'blue',
+                                                'bg-green-50 border-green-500 text-green-800': getEvent(day, hour).color === 'green',
+                                                'bg-purple-50 border-purple-500 text-purple-800': getEvent(day, hour).color === 'purple',
+                                                'bg-orange-50 border-orange-500 text-orange-800': getEvent(day, hour).color === 'orange',
+                                                'bg-red-50 border-red-500 text-red-800': getEvent(day, hour).color === 'red',
+                                                'bg-teal-50 border-teal-500 text-teal-800': getEvent(day, hour).color === 'teal'
+                                            }">
+                            <div class="font-bold text-sm mb-1">{{getEvent(day, hour).course}}</div>
+                            <div class="flex items-center text-xs opacity-75">
+                                <span class="material-icons-outlined text-[10px] mr-1">location_on</span>
+                                {{getEvent(day, hour).location}}
+                            </div>
+                        </div>
+                        }
+                    </td>
+                    }
+                    }
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

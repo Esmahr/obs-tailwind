@@ -1,0 +1,149 @@
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <div class="flex items-center gap-2 mb-1">
+                    <a routerLink="/academician/courses"
+                        class="text-gray-500 hover:text-blue-600 flex items-center text-sm">
+                        <span class="material-icons-outlined text-base mr-1">arrow_back</span> Derslere Dön
+                    </a>
+                </div>
+                <h1 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                    <span class="bg-blue-100 text-blue-800 text-sm font-bold px-2 py-1 rounded">{{course.code}}</span>
+                    {{course.name}}
+                </h1>
+                <p class="text-gray-500 mt-1">{{course.semester}}</p>
+            </div>
+            <div class="flex gap-2">
+                <button
+                    class="px-4 py-2 bg-white border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 flex items-center">
+                    <span class="material-icons-outlined mr-2">edit</span> Düzenle
+                </button>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex space-x-6 mt-6 border-b border-gray-200">
+            <button (click)="setActiveTab('overview')"
+                [class]="'pb-3 px-1 font-medium text-sm border-b-2 transition-colors ' + (activeTab === 'overview' ? 'border-blue-600 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700')">
+                Genel Bakış
+            </button>
+            <button (click)="setActiveTab('students')"
+                [class]="'pb-3 px-1 font-medium text-sm border-b-2 transition-colors ' + (activeTab === 'students' ? 'border-blue-600 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700')">
+                Öğrenciler
+            </button>
+            <button (click)="setActiveTab('assignments')"
+                [class]="'pb-3 px-1 font-medium text-sm border-b-2 transition-colors ' + (activeTab === 'assignments' ? 'border-blue-600 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700')">
+                Ödevler & Projeler
+            </button>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 min-h-[400px]">
+
+        <!-- Overview Tab -->
+        @if (activeTab === 'overview') {
+        <div class="space-y-6">
+            <div>
+                <h3 class="text-lg font-bold text-gray-800 mb-2">Ders Açıklaması</h3>
+                <p class="text-gray-600 leading-relaxed">{{course.description}}</p>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold text-gray-800 mb-2">Ders Hedefleri</h3>
+                <ul class="list-disc list-inside text-gray-600 space-y-1">
+                    @for (obj of course.objectives; track obj) {
+                    <li>{{obj}}</li>
+                    }
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold text-gray-800 mb-2">Haftalık İçerik</h3>
+                <div class="border rounded-lg overflow-hidden">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase w-24">Hafta
+                                </th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Konu</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            @for (item of course.syllabus; track item.week) {
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{item.week}}
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-600">{{item.topic}}</td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        }
+
+        <!-- Students Tab -->
+        @if (activeTab === 'students') {
+        <div>
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-gray-800">Kayıtlı Öğrenciler ({{students.length}})</h3>
+                <button class="text-blue-600 hover:underline text-sm">Listeyi İndir</button>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Öğrenci No</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Ad Soyad</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Email</th>
+                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        @for (student of students; track student.id) {
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{student.id}}
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">{{student.name}}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">{{student.email}}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm">
+                                <button class="text-blue-600 hover:text-blue-800">Mesaj Gönder</button>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        }
+
+        <!-- Assignments Tab -->
+        @if (activeTab === 'assignments') {
+        <div>
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-gray-800">Ödevler ve Projeler</h3>
+                <button class="px-3 py-1.5 bg-blue-600 text-white text-sm rounded hover:bg-blue-700">Yeni Ödev
+                    Ekle</button>
+            </div>
+            <div class="space-y-3">
+                @for (assignment of assignments; track assignment.title) {
+                <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                    <div>
+                        <h4 class="font-bold text-gray-800">{{assignment.title}}</h4>
+                        <p class="text-sm text-gray-500">Son Teslim: {{assignment.dueDate}}</p>
+                    </div>
+                    <span
+                        [class]="'px-2 py-1 text-xs font-semibold rounded-full ' + (assignment.status === 'Aktif' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800')">
+                        {{assignment.status}}
+                    </span>
+                </div>
+                }
+            </div>
+        </div>
+        }
+    </div>
+</div>

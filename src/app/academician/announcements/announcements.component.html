@@ -1,0 +1,74 @@
+<div class="space-y-6 relative">
+    <div class="flex justify-between items-center">
+        <h2 class="text-2xl font-bold text-gray-800">Duyurular</h2>
+        <button (click)="openModal()"
+            class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center">
+            <span class="material-icons-outlined mr-2">add</span> Yeni Duyuru Ekle
+        </button>
+    </div>
+
+    <div class="space-y-4">
+        @for (announcement of announcements; track announcement.title) {
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow">
+            <div class="flex justify-between items-start mb-2">
+                <div class="flex items-center">
+                    <span
+                        class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded mr-3">{{announcement.course}}</span>
+                    <h3 class="text-lg font-bold text-gray-800">{{announcement.title}}</h3>
+                </div>
+                <span class="text-sm text-gray-500 flex items-center">
+                    <span class="material-icons-outlined text-sm mr-1">calendar_today</span> {{announcement.date}}
+                </span>
+            </div>
+            <p class="text-gray-600 mt-2">{{announcement.content}}</p>
+            <div class="mt-4 flex justify-end space-x-2">
+                <button class="text-blue-600 hover:text-blue-800 text-sm font-medium">Düzenle</button>
+                <button class="text-red-600 hover:text-red-800 text-sm font-medium">Sil</button>
+            </div>
+        </div>
+        }
+    </div>
+
+    <!-- Modal Overlay -->
+    <div *ngIf="isModalOpen" class="fixed inset-0 bg-black bg-opacity-50 z-40 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-lg w-full max-w-md overflow-hidden">
+            <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+                <h3 class="text-xl font-bold text-gray-800">Yeni Duyuru Ekle</h3>
+                <button (click)="closeModal()" class="text-gray-500 hover:text-gray-700">
+                    <span class="material-icons-outlined">close</span>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Başlık</label>
+                    <input [(ngModel)]="newAnnouncement.title" type="text"
+                        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="Duyuru Başlığı">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Ders / Hedef Kitle</label>
+                    <select [(ngModel)]="newAnnouncement.course"
+                        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="Tümü">Tümü</option>
+                        <option value="BLM101">BLM101</option>
+                        <option value="BLM205">BLM205</option>
+                        <option value="BLM303">BLM303</option>
+                        <option value="BLM412">BLM412</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">İçerik</label>
+                    <textarea [(ngModel)]="newAnnouncement.content" rows="4"
+                        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="Duyuru içeriği..."></textarea>
+                </div>
+            </div>
+            <div class="p-6 border-t border-gray-200 flex justify-end space-x-3">
+                <button (click)="closeModal()"
+                    class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">İptal</button>
+                <button (click)="saveAnnouncement()"
+                    class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Kaydet</button>
+            </div>
+        </div>
+    </div>
+</div>

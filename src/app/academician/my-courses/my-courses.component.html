@@ -1,0 +1,107 @@
+<div class="space-y-6 relative">
+    <div class="flex justify-between items-center">
+        <h2 class="text-2xl font-bold text-gray-800">Derslerim</h2>
+        <div class="flex space-x-2">
+            <button
+                class="px-4 py-2 bg-white border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 flex items-center">
+                <span class="material-icons-outlined mr-2">filter_list</span> Filtrele
+            </button>
+            <button (click)="openModal()"
+                class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center">
+                <span class="material-icons-outlined mr-2">add</span> Yeni Ders İsteği
+            </button>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        @for (course of courses; track course.code) {
+        <div
+            class="bg-white rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition-shadow overflow-hidden group">
+            <div class="h-2 bg-blue-500"></div>
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <span
+                        class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded">{{course.code}}</span>
+                    <span class="text-gray-500 text-sm">{{course.semester}}</span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2 group-hover:text-blue-600 transition-colors">
+                    {{course.name}}</h3>
+
+                <div class="flex items-center text-gray-600 text-sm mb-4 space-x-4">
+                    <span class="flex items-center" title="Öğrenci Sayısı">
+                        <span class="material-icons-outlined text-base mr-1">groups</span> {{course.students}}
+                    </span>
+                    <span class="flex items-center" title="Kredi">
+                        <span class="material-icons-outlined text-base mr-1">school</span> {{course.credit}} Kredi
+                    </span>
+                    <span class="flex items-center" title="Ders Tipi">
+                        <span class="material-icons-outlined text-base mr-1">category</span> {{course.type}}
+                    </span>
+                </div>
+
+                <div class="border-t pt-4 flex justify-between items-center">
+                    <a [routerLink]="['/academician/courses', course.code]"
+                        class="text-blue-600 hover:text-blue-800 text-sm font-medium cursor-pointer">Detayları Gör</a>
+                    <div class="flex space-x-2">
+                        <button class="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-full"
+                            title="Duyuru Ekle">
+                            <span class="material-icons-outlined">campaign</span>
+                        </button>
+                        <button class="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-full"
+                            title="Öğrenci Listesi">
+                            <span class="material-icons-outlined">list</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+
+    <!-- Modal Overlay -->
+    <div *ngIf="isModalOpen" class="fixed inset-0 bg-black bg-opacity-50 z-40 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-lg w-full max-w-md overflow-hidden">
+            <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+                <h3 class="text-xl font-bold text-gray-800">Yeni Ders İsteği</h3>
+                <button (click)="closeModal()" class="text-gray-500 hover:text-gray-700">
+                    <span class="material-icons-outlined">close</span>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Ders Kodu</label>
+                    <input [(ngModel)]="newCourse.code" type="text"
+                        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="Örn: BLM101">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Ders Adı</label>
+                    <input [(ngModel)]="newCourse.name" type="text"
+                        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="Örn: Bilgisayar Mühendisliğine Giriş">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Kredi</label>
+                        <input [(ngModel)]="newCourse.credit" type="number"
+                            class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Tip</label>
+                        <select [(ngModel)]="newCourse.type"
+                            class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="Zorunlu">Zorunlu</option>
+                            <option value="Seçmeli">Seçmeli</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="p-6 border-t border-gray-200 flex justify-end space-x-3">
+                <button (click)="closeModal()"
+                    class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">İptal</button>
+                <button (click)="saveCourse()"
+                    class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Kaydet</button>
+            </div>
+        </div>
+    </div>
+</div>

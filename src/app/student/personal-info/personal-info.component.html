@@ -1,0 +1,66 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-100">
+    <div class="bg-white p-8 rounded-lg shadow-md w-full max-w-2xl">
+        <h2 class="text-2xl font-bold mb-6 text-center text-gray-800">Complete Your Profile</h2>
+        <p class="mb-6 text-gray-600 text-center">Please provide your personal information to continue.</p>
+
+        <form (ngSubmit)="submitInfo()">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2" for="firstName">
+                        First Name
+                    </label>
+                    <input [(ngModel)]="info.firstName" name="firstName"
+                        class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                        id="firstName" type="text" required>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2" for="lastName">
+                        Last Name
+                    </label>
+                    <input [(ngModel)]="info.lastName" name="lastName"
+                        class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                        id="lastName" type="text" required>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="phone">
+                    Phone Number
+                </label>
+                <input [(ngModel)]="info.phone" name="phone"
+                    class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                    id="phone" type="tel" required>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="department">
+                    Department
+                </label>
+                <select [(ngModel)]="info.department" name="department"
+                    class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                    id="department" required>
+                    <option value="" disabled selected>Bölüm Seçiniz</option>
+                    <option *ngFor="let dept of departments" [value]="dept">{{ dept }}</option>
+                </select>
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="address">
+                    Address
+                </label>
+                <textarea [(ngModel)]="info.address" name="address"
+                    class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                    id="address" rows="3" required></textarea>
+            </div>
+
+            <div class="flex items-center justify-end">
+                <button
+                    class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+                    type="submit">
+                    Save & Continue
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
